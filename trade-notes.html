@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国际贸易实务 · Lux 的自学笔记</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --sidebar-bg: #f0ede8;
+    --border: #e2ddd8;
+    --border-light: #ede9e4;
+    --accent: #2a6049;
+    --accent-light: rgba(42,96,73,0.08);
+    --accent-mid: rgba(42,96,73,0.15);
+    --text: #1a1a1a;
+    --text-muted: #4a4a4a;
+    --text-faint: #9a9a9a;
+    --sidebar-w: 260px;
+    --header-h: 56px;
+    --yellow: #c97a00;
+    --yellow-bg: rgba(201,122,0,0.07);
+    --blue: #1d4f8a;
+    --blue-bg: rgba(29,79,138,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 101;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar::-webkit-scrollbar { width: 3px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); }
+
+  .sidebar-brand {
+    padding: 20px 18px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+
+  .brand-meta {
+    font-size: 11px;
+    color: var(--text-faint);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .sidebar-section { padding: 4px 0; }
+
+  .sidebar-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    padding: 10px 18px 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 18px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .nav-item:hover { background: rgba(0,0,0,0.04); color: var(--text); }
+
+  .nav-item.active {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-left-color: var(--accent);
+    font-weight: 500;
+  }
+
+  .nav-badge {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 8px;
+    background: var(--accent-mid);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0; left: var(--sidebar-w); right: 0;
+    height: var(--header-h);
+    background: rgba(247,246,243,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    z-index: 100;
+    gap: 10px;
+  }
+
+  .menu-toggle {
+    display: none;
+    width: 32px; height: 32px;
+    align-items: center; justify-content: center;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text-muted);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .header-breadcrumb { font-size: 13px; color: var(--text-faint); }
+  .header-sep { margin: 0 6px; color: var(--border); }
+  .header-current { color: var(--text-muted); }
+
+  /* MAIN */
+  main {
+    margin-left: var(--sidebar-w);
+    margin-top: var(--header-h);
+    padding: 52px 60px 100px;
+    max-width: calc(var(--sidebar-w) + 740px);
+  }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; animation: fadeUp 0.28s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TYPOGRAPHY */
+  .page-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .lead {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-light);
+    max-width: 580px;
+  }
+
+  h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 38px 0 12px;
+  }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 22px 0 8px;
+  }
+
+  p {
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    line-height: 1.85;
+  }
+
+  p strong { color: var(--text); font-weight: 600; }
+  p em { font-style: normal; color: var(--accent); font-weight: 500; }
+
+  ul, ol {
+    color: var(--text-muted);
+    padding-left: 22px;
+    margin-bottom: 16px;
+    line-height: 1.9;
+  }
+
+  li { margin-bottom: 4px; }
+  li strong { color: var(--text); font-weight: 600; }
+  li em { font-style: normal; color: var(--accent); }
+
+  /* CALLOUT */
+  .callout {
+    border-left: 3px solid;
+    padding: 12px 16px;
+    margin: 20px 0;
+    border-radius: 0 5px 5px 0;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  .callout strong { color: var(--text); }
+  .callout br + br { content: ''; display: block; margin-top: 6px; }
+
+  .callout.note { border-color: var(--accent); background: var(--accent-light); }
+  .callout.warn { border-color: var(--yellow); background: var(--yellow-bg); }
+  .callout.info { border-color: var(--blue); background: var(--blue-bg); }
+  .callout.tip { border-color: #aaa; background: rgba(0,0,0,0.025); }
+
+  .callout-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    opacity: 0.55;
+    display: block;
+  }
+
+  /* TABLES */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; }
+
+  th {
+    background: var(--sidebar-bg);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 9px 14px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  td strong { color: var(--text); }
+
+  /* FORMULA */
+  .formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--text-muted);
+  }
+
+  hr { border: none; border-top: 1px solid var(--border-light); margin: 28px 0; }
+
+  /* HOME CARDS */
+  .home-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 24px 0 36px;
+  }
+
+  .home-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: block;
+  }
+
+  .home-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 10px rgba(42,96,73,0.1);
+    transform: translateY(-1px);
+  }
+
+  .home-card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+  }
+
+  .home-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .home-card-desc { font-size: 12px; color: var(--text-faint); line-height: 1.5; }
+
+  /* MOBILE */
+  @media (max-width: 860px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.25s ease; }
+    .sidebar.open { transform: translateX(0); box-shadow: 4px 0 20px rgba(0,0,0,0.1); }
+    header { left: 0; padding: 0 16px; }
+    main { margin-left: 0; padding: 24px 20px 60px; max-width: 100vw; }
+    .menu-toggle { display: flex; }
+    h1 { font-size: 24px; }
+    .home-cards { grid-template-columns: 1fr 1fr; }
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-title">🌐 国际贸易实务<br>Lux 的自学笔记</div>
+    <div class="brand-meta">ZTE 海外 Marketing · 2026</div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">导航</div>
+    <a class="nav-item active" onclick="showPage('home')">总览 / 首页</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">基础篇</div>
+    <a class="nav-item" onclick="showPage('basics')">贸易术语 Incoterms <span class="nav-badge">重点</span></a>
+    <a class="nav-item" onclick="showPage('contract')">国际贸易合同</a>
+    <a class="nav-item" onclick="showPage('price')">报价与磋商</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">单证篇</div>
+    <a class="nav-item" onclick="showPage('docs')">贸易单证体系</a>
+    <a class="nav-item" onclick="showPage('lc')">信用证 L/C <span class="nav-badge">重点</span></a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">运输 & 保险</div>
+    <a class="nav-item" onclick="showPage('shipping')">国际货运与物流</a>
+    <a class="nav-item" onclick="showPage('insurance')">国际货运保险</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">结算篇</div>
+    <a class="nav-item" onclick="showPage('payment')">国际结算方式</a>
+    <a class="nav-item" onclick="showPage('forex')">汇率与外汇风险</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">进阶篇</div>
+    <a class="nav-item" onclick="showPage('customs')">报关与海关监管</a>
+    <a class="nav-item" onclick="showPage('dispute')">贸易纠纷与索赔</a>
+  </div>
+</div>
+
+<header>
+  <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
+  <div class="header-breadcrumb">
+    国际贸易实务 <span class="header-sep">/</span> <span class="header-current" id="headerCurrent">总览</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <span class="page-label">LUX'S NOTES · 2026</span>
+    <h1>国际贸易实务<br>自学笔记</h1>
+    <p class="lead">ZTE 海外 Marketing 入职前的自学，记下来方便复习。中兴主要做通信设备出口，跟运营商和政企客户签大合同——很多贸易实务知识在这个场景里是直接用得上的，比如合同条款怎么谈、结算方式怎么选、货款怎么保障。</p>
+
+    <h2>章节目录</h2>
+    <div class="home-cards">
+      <a class="home-card" onclick="showPage('basics')">
+        <div class="home-card-num">01 · 基础篇</div>
+        <div class="home-card-title">贸易术语 Incoterms</div>
+        <div class="home-card-desc">FOB、CIF、EXW……谁承担什么风险</div>
+      </a>
+      <a class="home-card" onclick="showPage('contract')">
+        <div class="home-card-num">02 · 基础篇</div>
+        <div class="home-card-title">国际贸易合同</div>
+        <div class="home-card-desc">每一条款都有坑，不能随便写</div>
+      </a>
+      <a class="home-card" onclick="showPage('price')">
+        <div class="home-card-num">03 · 基础篇</div>
+        <div class="home-card-title">报价与磋商</div>
+        <div class="home-card-desc">发盘、还盘、接受——合同是怎么谈成的</div>
+      </a>
+      <a class="home-card" onclick="showPage('docs')">
+        <div class="home-card-num">04 · 单证篇</div>
+        <div class="home-card-title">贸易单证体系</div>
+        <div class="home-card-desc">发票、提单、原产地证……每张都有用</div>
+      </a>
+      <a class="home-card" onclick="showPage('lc')">
+        <div class="home-card-num">05 · 单证篇</div>
+        <div class="home-card-title">信用证 L/C</div>
+        <div class="home-card-desc">外贸结算最复杂的一个，但逻辑很通</div>
+      </a>
+      <a class="home-card" onclick="showPage('shipping')">
+        <div class="home-card-num">06 · 运输篇</div>
+        <div class="home-card-title">国际货运与物流</div>
+        <div class="home-card-desc">海运、空运、中欧班列，怎么选</div>
+      </a>
+      <a class="home-card" onclick="showPage('insurance')">
+        <div class="home-card-num">07 · 保险篇</div>
+        <div class="home-card-title">国际货运保险</div>
+        <div class="home-card-desc">平安险、水渍险、综合险，三档险别</div>
+      </a>
+      <a class="home-card" onclick="showPage('payment')">
+        <div class="home-card-num">08 · 结算篇</div>
+        <div class="home-card-title">国际结算方式</div>
+        <div class="home-card-desc">T/T、L/C、D/P、D/A，各有利弊</div>
+      </a>
+      <a class="home-card" onclick="showPage('forex')">
+        <div class="home-card-num">09 · 结算篇</div>
+        <div class="home-card-title">汇率与外汇风险</div>
+        <div class="home-card-desc">钱还没到，可能已经亏了</div>
+      </a>
+      <a class="home-card" onclick="showPage('customs')">
+        <div class="home-card-num">10 · 进阶篇</div>
+        <div class="home-card-title">报关与海关监管</div>
+        <div class="home-card-desc">HS 编码、关税计算、清关流程</div>
+      </a>
+      <a class="home-card" onclick="showPage('dispute')">
+        <div class="home-card-num">11 · 进阶篇</div>
+        <div class="home-card-title">贸易纠纷与索赔</div>
+        <div class="home-card-desc">出了问题怎么处理，仲裁 vs 诉讼</div>
+      </a>
+    </div>
+
+    <h2>总览</h2>
+    <p>先把 <strong>Incoterms</strong> 搞清楚，这是整个外贸的基础语言，后面看合同、报价、单证都会用到。然后理解<strong>合同结构</strong>和<strong>结算方式</strong>，这两个是核心。<strong>信用证</strong>单独花时间，逻辑搞懂了就不复杂了。最后补充运输、保险、报关这些配套知识。</p>
+    <p>对中兴来说，<strong>合同条款</strong>（不可抗力、验收条款、尾款保障）和<strong>结算方式</strong>是最实际相关的——大项目动辄几百万美元，合同和结算方式写不好，风险很大。</p>
+  </div>
+
+  <!-- INCOTERMS -->
+  <div class="page" id="page-basics">
+    <span class="page-label">01 · 基础篇</span>
+    <h1>贸易术语 Incoterms 2020</h1>
+    <p class="lead">Incoterms 是买卖双方的"暗语"，一个三字母代码，就把谁负责运输、谁承担风险、谁出运费这几件事都定下来了。用错了代码，钱或者货就可能出问题。</p>
+
+    <h2>什么是 Incoterms</h2>
+    <p>Incoterms 全称 International Commercial Terms，由国际商会（ICC）制定，最新版是 <strong>Incoterms 2020</strong>，共 11 种术语。</p>
+    <p>它管三件事：<strong>风险转移时间点</strong>、<strong>运费由谁出</strong>、<strong>保险由谁买</strong>。</p>
+    <div class="callout warn">
+      <span class="callout-label">注意</span>
+      Incoterms 只管风险和费用的划分，<strong>不管货物所有权的转移</strong>。所有权转移是合同另外谈的事。这两个经常被搞混。
+    </div>
+
+    <h2>11 种术语总览</h2>
+    <p>按卖方承担义务从小到大排列：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>术语</th><th>全称</th><th>运费</th><th>保险</th><th>风险转移点</th><th>适用运输</th></tr></thead>
+        <tbody>
+          <tr><td><strong>EXW</strong></td><td>工厂交货</td><td>买方</td><td>买方</td><td>卖方工厂门口</td><td>任何</td></tr>
+          <tr><td><strong>FCA</strong></td><td>货交承运人</td><td>买方</td><td>买方</td><td>交给承运人时</td><td>任何</td></tr>
+          <tr><td><strong>CPT</strong></td><td>运费付至</td><td>卖方</td><td>买方</td><td>交给承运人时</td><td>任何</td></tr>
+          <tr><td><strong>CIP</strong></td><td>运保费付至</td><td>卖方</td><td>卖方</td><td>交给承运人时</td><td>任何</td></tr>
+          <tr><td><strong>DAP</strong></td><td>目的地交货</td><td>卖方</td><td>买方</td><td>目的地卸货前</td><td>任何</td></tr>
+          <tr><td><strong>DPU</strong></td><td>目的地卸货</td><td>卖方</td><td>买方</td><td>目的地卸货后</td><td>任何</td></tr>
+          <tr><td><strong>DDP</strong></td><td>完税后交货</td><td>卖方</td><td>卖方</td><td>目的地</td><td>任何</td></tr>
+          <tr><td><strong>FAS</strong></td><td>船边交货</td><td>买方</td><td>买方</td><td>装运港船边</td><td>海运/内河</td></tr>
+          <tr><td><strong>FOB</strong></td><td>船上交货</td><td>买方</td><td>买方</td><td>货装上船</td><td>海运/内河</td></tr>
+          <tr><td><strong>CFR</strong></td><td>成本加运费</td><td>卖方</td><td>买方</td><td>货装上船</td><td>海运/内河</td></tr>
+          <tr><td><strong>CIF</strong></td><td>成本运保费</td><td>卖方</td><td>卖方</td><td>货装上船</td><td>海运/内河</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>FOB 和 CIF：最常用的两个</h2>
+
+    <h3>FOB（Free On Board，装运港船上交货）</h3>
+    <ul>
+      <li>卖方把货装上船，风险就转给买方了</li>
+      <li>买方自己安排租船订舱，付运费，买保险</li>
+      <li>适合买方有固定货代合作、想控制运输成本的情况</li>
+    </ul>
+
+    <h3>CIF（Cost, Insurance and Freight，成本+保险费+运费）</h3>
+    <ul>
+      <li>卖方负责租船订舱，付运费，并购买最低限额保险</li>
+      <li>风险转移点和 FOB 一样，都是货装上船那一刻</li>
+      <li>买方到目的港接货，不用操心运输安排</li>
+    </ul>
+
+    <div class="callout note">
+      <span class="callout-label">记忆技巧</span>
+      FOB 和 CIF 的<strong>风险转移点其实相同</strong>，都是装上船那一刻。区别在于：CIF 里运费和保险是卖方出钱、买方受益——卖方帮你安排了运输和保险，但货出了事还是买方的责任。
+    </div>
+
+    <h2>两个极端：EXW 和 DDP</h2>
+    <p><strong>EXW</strong> 是卖方义务最小的：货放工厂门口，你来取，之后的国内运输、出口报关、国际运输、进口清关全是买方的事。</p>
+    <p><strong>DDP</strong> 是卖方义务最大的：卖方把货运到买方指定地点，连进口关税都帮交了。但卖方要在买方国家有报关资质才能做，门槛很高。对中兴来说，DDP 几乎很少用，因为在拉美市场不一定具备当地报关能力。</p>
+
+    <div class="callout tip">
+      <span class="callout-label">中兴的实际场景</span>
+      出口 5G 基站设备到东南亚运营商，合同通常用 <strong>FCA 或 CIP</strong>——这两个适合集装箱多式联运，比 FOB 更符合现代货运实际。纯海运才用 FOB/CIF。
+    </div>
+
+    <h2>CFR 和 CIF 的区别</h2>
+    <p><strong>CFR = FOB + 运费</strong>：卖方把货运到目的港，但保险买方自己买。</p>
+    <p><strong>CIF = CFR + 保险</strong>：在 CFR 基础上卖方还要替买方投最低限额保险（平安险）。所以 CIF 报价会比 CFR 稍高，多出的就是那个最低保险费。</p>
+  </div>
+
+  <!-- CONTRACT -->
+  <div class="page" id="page-contract">
+    <span class="page-label">02 · 基础篇</span>
+    <h1>国际贸易合同</h1>
+    <p class="lead">外贸合同不是随便写写的，每个条款都有行业惯例和法律含义。大型设备项目动辄几百万美元，合同细节直接决定出了问题能不能追责。</p>
+
+    <h2>合同的核心条款</h2>
+    <ul>
+      <li><strong>品质条款（Quality）</strong>：货物的品质标准和验收依据</li>
+      <li><strong>数量条款（Quantity）</strong>：数量单位、溢短装条款</li>
+      <li><strong>价格条款（Price）</strong>：单价、总价、货币、贸易术语</li>
+      <li><strong>装运条款（Shipment）</strong>：装运期、装运港、目的港、是否允许分批/转船</li>
+      <li><strong>支付条款（Payment）</strong>：支付方式、时间节点、货币条款</li>
+      <li><strong>保险条款（Insurance）</strong>：投保险类、保险金额、投保方</li>
+      <li><strong>商品检验条款（Inspection）</strong>：检验时间、地点、机构、异议期</li>
+      <li><strong>不可抗力条款（Force Majeure）</strong>：免责事件范围和通知义务</li>
+      <li><strong>仲裁条款（Arbitration）</strong>：仲裁机构、仲裁地、适用法律</li>
+    </ul>
+
+    <h2>品质条款：怎么描述货物</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>表示方法</th><th>说明</th><th>适用场景</th></tr></thead>
+        <tbody>
+          <tr><td><strong>凭规格</strong></td><td>用技术参数、尺寸、成分等描述品质</td><td>机械设备、通信设备（中兴最常用）</td></tr>
+          <tr><td><strong>凭样品</strong></td><td>以确认样品为准</td><td>纺织品、工艺品等</td></tr>
+          <tr><td><strong>凭商标/品牌</strong></td><td>直接注明品牌和型号</td><td>标准化商品</td></tr>
+          <tr><td><strong>凭等级</strong></td><td>参照国际或行业标准等级</td><td>大宗农产品、原材料</td></tr>
+          <tr><td><strong>凭说明书</strong></td><td>附产品说明书作为品质依据</td><td>精密仪器、电子设备</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>对中兴通信设备出口来说，通常是<strong>凭规格 + 凭说明书</strong>，合同附详细的技术规格书（Technical Specification），这是后续验收的核心依据。</p>
+
+    <h2>数量条款：溢短装条款</h2>
+    <p>大宗商品计量有误差，合同里通常写一个<strong>溢短装条款（More or Less Clause）</strong>，比如：</p>
+    <div class="formula">1000 MT, 5% more or less at seller's option</div>
+    <p>意思是卖方可以交付 950–1050 吨，价格按实际交货量计算。如果合同没写，用信用证支付时 UCP600 默认允许 ±5% 差异。</p>
+
+    <h2>不可抗力条款</h2>
+    <p>不可抗力的认定条件：① 不可预见 ② 不可避免 ③ 不可克服 ④ 与履约障碍有直接因果关系。</p>
+    <div class="callout warn">
+      <span class="callout-label">注意</span>
+      <strong>通知义务很关键</strong>——发生不可抗力后通常需要在 14 天内书面通知对方，并附当地商会出具的证明文件。不通知就不能免责，这点容易忽略。
+    </div>
+    <p>对中兴的海外项目来说，做发展中国家市场时不可抗力条款要写得宽一些，因为很多市场存在政策风险、战乱风险、汇兑管制风险，这些都可以约定为不可抗力事件。</p>
+
+    <h2>验收条款</h2>
+    <p>大型设备合同里，<strong>验收条款</strong>至关重要。通常分两个阶段：</p>
+    <ul>
+      <li><strong>初步验收（Provisional Acceptance）</strong>：设备安装调试完毕后，现场测试通过</li>
+      <li><strong>最终验收（Final Acceptance）</strong>：经过一段时间稳定运行（通常 6–12 个月）后最终确认</li>
+    </ul>
+    <p>尾款通常在最终验收后支付，所以验收标准和时间节点在合同里一定要写清楚，否则买方可以无限期拖延验收，尾款就永远追不回来了。</p>
+  </div>
+
+  <!-- PRICE -->
+  <div class="page" id="page-price">
+    <span class="page-label">03 · 基础篇</span>
+    <h1>报价与磋商</h1>
+    <p class="lead">从询价到签合同，外贸有一套固定的法律流程。搞清楚"发盘"和"询盘"的区别，知道"还盘"的法律含义，谈判的时候心里才有底。</p>
+
+    <h2>合同磋商的流程</h2>
+    <p>基本流程：<strong>询盘 → 发盘 → 还盘（可以来回多次）→ 接受 → 合同成立</strong></p>
+    <p>还盘相当于拒绝了原来的发盘并提出新条件，双方可以一直来回，直到有一方完全接受对方条件为止。</p>
+
+    <h2>发盘 vs 询盘</h2>
+    <ul>
+      <li><strong>发盘（Offer）</strong>：内容具体，包含商品、数量、价格等核心要素，表明愿意按此条件成交。对方接受即合同成立，发盘人在有效期内受其约束。</li>
+      <li><strong>询盘（Inquiry）</strong>：只是询问价格或条件的请求，没有成交意图，不具有法律约束力，可以随意发出或撤回。</li>
+    </ul>
+
+    <div class="callout note">
+      <span class="callout-label">实盘 vs 虚盘</span>
+      <strong>实盘（Firm Offer）</strong>：明确写了有效期，到期前对方接受就算数。<br>
+      <strong>虚盘（Subject Offer）</strong>：加了 "subject to our final confirmation" 之类保留条款，就算对方说接受，卖方仍可不成交。
+    </div>
+
+    <h2>还盘的法律含义</h2>
+    <p>还盘是对发盘中<strong>任何一个条款</strong>的改变。只要改了任何条款，就构成还盘，原来的发盘随即失效。</p>
+    <p>常见的坑：买方想讨价还价，随手回邮件把单价改了，就构成还盘，卖方如果不同意，之前所有的有利条件就没了。</p>
+
+    <h2>报价的计算</h2>
+    <div class="formula">FOB 报价 = 出厂成本 + 国内运费 + 出口报关费 + 港杂费 + 利润 + 不可预见费</div>
+    <div class="formula">CIF 报价 = FOB 报价 + 国际运费 + 保险费<br>（保险费 = CIF × 110% × 保险费率）</div>
+    <p>大型设备项目报价还要额外考虑：安装调试费（Installation）、培训费（Training）、质保服务费（Warranty）、备件费（Spare Parts）。这些有时候比货值本身还大。</p>
+
+    <h2>价格谈判的几个原则</h2>
+    <ul>
+      <li>报价时留足谈判空间，但不能报太离谱，会失去买方信任</li>
+      <li>让步要有节奏，每次让步幅度递减，让买方感觉"已经到底了"</li>
+      <li>价格让步最好换取对方在其他条款的让步（比如缩短付款周期）</li>
+      <li>货币选择要注意汇率风险，尽量选强势货币或约定汇率调整条款</li>
+    </ul>
+  </div>
+
+  <!-- DOCS -->
+  <div class="page" id="page-docs">
+    <span class="page-label">04 · 单证篇</span>
+    <h1>贸易单证体系</h1>
+    <p class="lead">外贸单据多，但每张都有它存在的意义。理解了每张单据的用途，填写的时候才不会乱。单证错了，轻则延误清关，重则被银行拒付。</p>
+
+    <h2>核心单证一览</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>单证名称</th><th>英文</th><th>主要作用</th></tr></thead>
+        <tbody>
+          <tr><td><strong>商业发票</strong></td><td>Commercial Invoice</td><td>结算核心，注明商品、数量、单价、总价</td></tr>
+          <tr><td><strong>装箱单</strong></td><td>Packing List</td><td>货物明细，每箱品名/数量/重量/尺寸</td></tr>
+          <tr><td><strong>海运提单</strong></td><td>Bill of Lading (B/L)</td><td>物权凭证，最重要的一张</td></tr>
+          <tr><td><strong>原产地证书</strong></td><td>Certificate of Origin</td><td>享受优惠关税的通行证</td></tr>
+          <tr><td><strong>检验证书</strong></td><td>Inspection Certificate</td><td>品质或数量的第三方证明</td></tr>
+          <tr><td><strong>保险单</strong></td><td>Insurance Policy</td><td>CIF 条件下由卖方提供</td></tr>
+          <tr><td><strong>汇票</strong></td><td>Bill of Exchange</td><td>支付指令，托收和信用证结算里用到</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>提单：最重要的那张</h2>
+    <p>提单（B/L）同时具有三种功能：</p>
+    <ul>
+      <li><strong>货运收据</strong>：证明承运人已收到货物，货物状态有据可查</li>
+      <li><strong>运输合同凭证</strong>：代表托运人与承运人之间的运输协议</li>
+      <li><strong>物权凭证</strong>：持有正本提单就代表可以提货</li>
+    </ul>
+    <div class="callout warn">
+      <span class="callout-label">超级重要</span>
+      提单是<strong>物权凭证</strong>，谁手里有正本提单谁就能提货。信用证结算的核心逻辑就是：银行掌控提单，确保货款未付之前买方拿不到货。
+    </div>
+
+    <h3>常见提单类型</h3>
+    <ul>
+      <li><strong>记名提单（Straight B/L）</strong>：只有特定收货人才能提货，不能转让，美国贸易里常见</li>
+      <li><strong>指示提单（Order B/L）</strong>：可以通过背书转让，最灵活，信用证结算通常要求这种</li>
+      <li><strong>不清洁提单（Dirty B/L）</strong>：承运人批注货物有损坏，信用证结算一般不被接受</li>
+    </ul>
+
+    <h2>原产地证书</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>证书类型</th><th>适用情况</th><th>签发机构</th></tr></thead>
+        <tbody>
+          <tr><td><strong>一般原产地证（CO）</strong></td><td>普通贸易，非优惠</td><td>贸促会 / 商检局</td></tr>
+          <tr><td><strong>Form A</strong></td><td>享受 GSP 普惠制</td><td>海关 / 商检局</td></tr>
+          <tr><td><strong>RCEP 原产地证</strong></td><td>RCEP 协定国家</td><td>海关 / 贸促会</td></tr>
+          <tr><td><strong>FTA 原产地证</strong></td><td>各双边/多边自贸协定</td><td>海关 / 贸促会</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>对中兴来说，出口到东南亚的通信设备，用 RCEP 原产地证可以享受更低进口关税。这对买方的采购成本有影响，谈判时可以作为一个加分项。</p>
+  </div>
+
+  <!-- LC -->
+  <div class="page" id="page-lc">
+    <span class="page-label">05 · 单证篇</span>
+    <h1>信用证 L/C</h1>
+    <p class="lead">很多人觉得信用证复杂，但搞懂核心逻辑就不难：把贸易中的信任从买卖双方之间，转移到银行与银行之间。只要单据符合要求，银行保证付款。</p>
+
+    <h2>信用证是什么</h2>
+    <p>信用证（Letter of Credit, L/C）是开证行（买方银行）出具的有条件付款承诺：只要卖方提交符合要求的全套单据，银行就保证付款。</p>
+    <p>一句话总结：<strong>银行信用替代商业信用</strong>。卖方不用担心买方不付钱，买方也不用担心卖方不发货。</p>
+
+    <h2>操作流程</h2>
+
+    <h3>第一步：签合同，约定付款方式</h3>
+    <p>合同写明：Payment by Irrevocable L/C at sight（即期不可撤销信用证）</p>
+
+    <h3>第二步：买方申请开证</h3>
+    <p>买方向其银行（开证行）申请开证，把合同条款转化成信用证内容：单据要求、金额、有效期等。</p>
+
+    <h3>第三步：通知卖方</h3>
+    <p>开证行通过通知行（卖方当地银行）传递信用证。如果卖方要求，通知行可以加具<strong>保兑（Confirmation）</strong>，双重保障。</p>
+
+    <h3>第四步：卖方发货交单</h3>
+    <p>按信用证要求发货，备齐全套单据（提单、发票、装箱单、原产地证等），在有效期内提交给议付行。</p>
+
+    <h3>第五步：审单付款</h3>
+    <p>议付行审核单据是否与信用证完全一致，没有问题则议付，将款项付给卖方，然后向开证行索偿。</p>
+
+    <h3>第六步：买方赎单提货</h3>
+    <p>开证行向买方收款，释放单据，买方持提单去港口提货。</p>
+
+    <h2>不符点：最常踩的坑</h2>
+    <p>信用证审单遵循<strong>严格相符原则</strong>，哪怕一个小拼写错误，银行都可以拒付。</p>
+    <p>常见不符点：</p>
+    <ul>
+      <li><strong>提单日期超期</strong>：信用证最迟装运期 9 月 30 日，但提单签发日是 10 月 2 日</li>
+      <li><strong>单据金额不符</strong>：发票金额超过信用证金额</li>
+      <li><strong>品名描述不一致</strong>：信用证写 "5G Base Station"，发票写 "Base Station 5G"</li>
+      <li><strong>单据提交逾期</strong>：提单签发后 21 天内必须交单，逾期为不符</li>
+      <li><strong>未经允许的分批</strong>：信用证禁止分批，卖方却分两批发货</li>
+    </ul>
+
+    <div class="callout tip">
+      <span class="callout-label">实际操作</span>
+      外贸 LC 第一次交单不符点率据说高达 70%。制单时一定要把信用证文本打印出来，逐条对照，一个字一个字核对。货物描述信用证写什么就写什么，不能"优化措辞"。
+    </div>
+
+    <h2>几种常见 L/C 类型</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>类型</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><strong>不可撤销信用证</strong></td><td>开证后未经受益人同意不能修改或撤销，这是标准形式</td></tr>
+          <tr><td><strong>即期信用证</strong></td><td>单据符合立即付款，卖方资金压力小</td></tr>
+          <tr><td><strong>远期信用证</strong></td><td>给买方一段时间（如 90/180 天）后付款，相当于给买方融资</td></tr>
+          <tr><td><strong>保兑信用证</strong></td><td>通知行额外加保，双重保障，适合开证行资信有疑问时</td></tr>
+          <tr><td><strong>循环信用证</strong></td><td>额度可以循环使用，适合长期固定合同</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SHIPPING -->
+  <div class="page" id="page-shipping">
+    <span class="page-label">06 · 运输篇</span>
+    <h1>国际货运与物流</h1>
+    <p class="lead">货物从工厂到买方手里，中间每个环节都有学问。运输方式怎么选、FCL 和 LCL 的区别、运费怎么构成——这节理一理。</p>
+
+    <h2>国际运输方式对比</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>方式</th><th>速度</th><th>成本</th><th>适合货物</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr><td><strong>海运</strong></td><td>慢（15–45天）</td><td>最低</td><td>大宗货、重货、设备</td><td>容量大，成本低，时间长</td></tr>
+          <tr><td><strong>空运</strong></td><td>快（3–7天）</td><td>最高</td><td>高价值、时效性强</td><td>速度快，价格贵</td></tr>
+          <tr><td><strong>中欧班列</strong></td><td>中等（15–20天）</td><td>中等</td><td>中欧贸易，设备类</td><td>兼顾速度与成本，近年热门</td></tr>
+          <tr><td><strong>公路</strong></td><td>较快</td><td>中等</td><td>陆路边境贸易</td><td>灵活，适合短途或门到门</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>对中兴来说，出口通信基站设备通常走海运整柜，发往东欧和中东项目有时走中欧班列，时效比海运快一半，成本比空运低很多。</p>
+
+    <h2>整柜 vs 拼箱：FCL vs LCL</h2>
+    <ul>
+      <li><strong>FCL（Full Container Load，整柜）</strong>：一个客户独占整个集装箱。20 英尺柜约装 25 吨 / 28 CBM，40 英尺柜约装 26 吨 / 67 CBM。货量大、破损率低、在港时间短。</li>
+      <li><strong>LCL（Less than Container Load，拼箱）</strong>：多个客户共用一个集装箱，按立方米（CBM）计费。货量小时更灵活，但在港时间更长。</li>
+    </ul>
+    <p>中兴出口的通信设备体积和重量都大，基本走 FCL 整柜，有时甚至是 OOG（超尺寸货物，Out of Gauge）。</p>
+
+    <h2>海运运费的构成</h2>
+    <p>拿到船公司报价要仔细看，不止基本运费这一项：</p>
+    <ul>
+      <li><strong>基本海运费（Ocean Freight）</strong>：主干航线运输费用，按箱型计</li>
+      <li><strong>燃油附加费（BAF/FAF）</strong>：随油价波动，近年变化频繁</li>
+      <li><strong>港口附加费（THC）</strong>：起运港和目的港各收一个</li>
+      <li><strong>提单费（B/L Fee）</strong>：签发提单的手续费</li>
+      <li><strong>旺季附加费（PSS）</strong>：节假日或旺季期间收取</li>
+      <li><strong>目的港拥堵费</strong>：遇到港口拥堵时额外收取</li>
+    </ul>
+
+    <div class="callout warn">
+      <span class="callout-label">注意</span>
+      有些货代只报基本运费，但附加费加起来可能比基本运费还贵。拿到报价要问清楚是 <code>All-in Rate</code>（含所有费用）还是仅含基本运费。
+    </div>
+
+    <h2>空运的计费逻辑</h2>
+    <div class="formula">
+      计费重量 = MAX（实际重量, 体积重量）<br>
+      体积重量 = 长(cm) × 宽(cm) × 高(cm) ÷ 6000（单位：kg）
+    </div>
+    <p>货轻体积大（比如泡沫包装）的情况下，按体积重量收费会比实际重量贵很多，报价时要注意。</p>
+  </div>
+
+  <!-- INSURANCE -->
+  <div class="page" id="page-insurance">
+    <span class="page-label">07 · 保险篇</span>
+    <h1>国际货运保险</h1>
+    <p class="lead">货在海上漂着，啥意外都可能发生。这节学的是中国人保（PICC）那套险种体系，跟伦敦协会货物条款（ICC）是对应关系。</p>
+
+    <h2>三大险别</h2>
+
+    <h3>平安险（FPA, Free from Particular Average）</h3>
+    <ul>
+      <li>自然灾害（海啸、台风等）造成的<strong>全损</strong></li>
+      <li>意外事故：船只搁浅、沉没、碰撞、火灾、爆炸等造成的货损</li>
+      <li>共同海损分摊</li>
+      <li>一般<em>不赔</em>自然灾害造成的部分损失（单独海损）</li>
+    </ul>
+
+    <h3>水渍险（WPA, With Particular Average）</h3>
+    <ul>
+      <li>包含平安险的全部责任</li>
+      <li>额外承保：自然灾害造成的单独海损（部分损失）</li>
+      <li>适合怕受潮的货物</li>
+    </ul>
+
+    <h3>综合险（All Risks）</h3>
+    <ul>
+      <li>在水渍险基础上，增加一切外来原因造成的意外损失</li>
+      <li>包括偷盗、钩损、淡水损、破碎、玷污等</li>
+      <li>保障最全面，保费也最贵</li>
+    </ul>
+
+    <h2>保险金额怎么算</h2>
+    <p>国际惯例：<strong>投保金额 = CIF 价格 × 110%</strong>。多出的 10% 涵盖买方预期利润。</p>
+    <div class="callout note">
+      <span class="callout-label">记住</span>
+      CIF 条件下，投保是<strong>卖方义务</strong>，但最低只需投<strong>平安险</strong>。买方如果需要更高保障，需要在合同里明确约定，或者自己加保。
+    </div>
+
+    <h2>常见附加险</h2>
+    <ul>
+      <li><strong>战争险（War Risk）</strong>：适合运往中东、非洲等高风险地区。中兴在这些地区做项目，这个险有时候是必须投的。</li>
+      <li><strong>罢工险（Strikes Risk）</strong>：因罢工、骚乱导致的货损。欧洲港口工人罢工是真实存在的风险。</li>
+      <li><strong>受潮险</strong>：特别适合怕潮湿的电子设备</li>
+      <li><strong>短量险</strong>：货物到达后数量短少</li>
+    </ul>
+
+    <h2>伦敦协会货物条款（ICC）</h2>
+    <p>中国以外很多合同用英国伦敦协会货物条款，分三档：</p>
+    <ul>
+      <li><strong>ICC (A)</strong>：最宽，相当于综合险</li>
+      <li><strong>ICC (B)</strong>：中等，相当于水渍险</li>
+      <li><strong>ICC (C)</strong>：最窄，相当于平安险</li>
+    </ul>
+    <p>CIF 合同默认最低投 ICC (C)，买方要求 ICC (A) 需要合同里写明，报价时也要把保费差额算进去。</p>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="page" id="page-payment">
+    <span class="page-label">08 · 结算篇</span>
+    <h1>国际结算方式</h1>
+    <p class="lead">T/T、L/C、D/P、D/A——四种方式，风险分布完全不同。卖方想要最安全的，买方想要最省心的，这是每次谈判都会出现的博弈。</p>
+
+    <h2>四种结算方式对比</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>方式</th><th>全称</th><th>卖方风险</th><th>买方风险</th><th>适用场景</th></tr></thead>
+        <tbody>
+          <tr><td><strong>T/T</strong></td><td>电汇（Telegraphic Transfer）</td><td>后 T/T 风险高</td><td>前 T/T 风险高</td><td>熟悉客户，灵活</td></tr>
+          <tr><td><strong>L/C</strong></td><td>信用证（Letter of Credit）</td><td>低（银行担保）</td><td>低</td><td>大额订单，新客户</td></tr>
+          <tr><td><strong>D/P</strong></td><td>付款交单（Documents against Payment）</td><td>中等</td><td>较低</td><td>有一定信任基础</td></tr>
+          <tr><td><strong>D/A</strong></td><td>承兑交单（Documents against Acceptance）</td><td>高</td><td>低</td><td>买方强势市场</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>T/T 电汇</h2>
+    <p>最简单直接，根据付款时机不同，风险完全不同：</p>
+    <ul>
+      <li><strong>前 T/T（预付款）</strong>：买方先付款再发货。对卖方最安全。常见比例：30% 定金 + 70% 见提单副本付清。</li>
+      <li><strong>后 T/T（货到付款）</strong>：先发货买方收货再付款。对买方最有利，卖方货款风险高，通常只对老客户使用。</li>
+    </ul>
+    <p>中兴大项目通常分阶段付款，比如：合同签订 10%、设备发货 40%、到货验收 40%、最终验收 10%，这样双方风险都有一定保障。</p>
+
+    <h2>D/P 和 D/A：托收方式</h2>
+    <p>这两种都属于<strong>托收（Collection）</strong>——卖方委托银行向买方收款，银行只是传递单据，不承担付款责任（这是和 L/C 最大的区别）。</p>
+    <ul>
+      <li><strong>D/P（付款交单）</strong>：买方先付款，银行再把提单等单据交给买方。付了款才能提货。</li>
+      <li><strong>D/A（承兑交单）</strong>：买方只需在汇票上签字承兑（承诺到期付款），就能拿到单据提货。到期才真正付钱。</li>
+    </ul>
+
+    <div class="callout warn">
+      <span class="callout-label">注意</span>
+      <strong>D/A 对卖方风险很高</strong>——买方拿到提单提了货，货款还没付，只有一个"我以后会付"的承诺。买方赖账的话追偿很麻烦。除非市场竞争激烈不得不接受，一般不建议卖方主动提出 D/A。
+    </div>
+
+    <h2>结算方式选择的逻辑</h2>
+    <ul>
+      <li><strong>买卖双方的信任程度</strong>：老客户可以用 T/T，新客户建议 L/C</li>
+      <li><strong>交易金额大小</strong>：金额越大，越应该用有银行保障的 L/C</li>
+      <li><strong>市场地位</strong>：谁更强势谁就能争取更有利的条件</li>
+      <li><strong>目标国金融环境</strong>：有些国家银行体系不健全，L/C 可靠性也打折扣，这时候要求保兑信用证</li>
+    </ul>
+  </div>
+
+  <!-- FOREX -->
+  <div class="page" id="page-forex">
+    <span class="page-label">09 · 结算篇</span>
+    <h1>汇率与外汇风险</h1>
+    <p class="lead">国际贸易几乎都涉及外币，汇率每天在变。签合同时一个汇率，收款时可能已经变了，这中间的差价就是外汇风险。</p>
+
+    <h2>三种外汇风险类型</h2>
+    <ul>
+      <li><strong>交易风险（Transaction Risk）</strong>：合同签订到收付款之间，汇率变动导致的损益。最常见的一种。</li>
+      <li><strong>换算风险（Translation Risk）</strong>：外币资产或负债折算成本币时产生的账面损益，主要影响财务报表。</li>
+      <li><strong>经济风险（Economic Risk）</strong>：汇率长期变动对竞争力和市场地位的影响，比如人民币升值导致出口商品价格竞争力下降。</li>
+    </ul>
+
+    <h2>外汇风险的规避方法</h2>
+
+    <h3>用本币计价</h3>
+    <p>最直接，但对手方不一定接受。人民币国际化程度还不够高，很多买方不愿意用人民币结算。</p>
+
+    <h3>远期外汇合同（Forward Contract）</h3>
+    <p>现在和银行约定好未来某个日期的汇率，提前锁定收款汇率。缺点是如果汇率走势对自己有利，也享受不到了。</p>
+
+    <h3>外汇期权（Currency Option）</h3>
+    <p>花一笔权利金，买到在约定汇率下换汇的权利（不是义务）——汇率走势好就用，走势不好就放弃，只损失权利金。灵活性高，但成本也高。</p>
+
+    <h3>自然对冲（Natural Hedge）</h3>
+    <p>既有美元收入也有美元支出（比如进口原材料用美元），两边自然抵消，不需要额外操作。</p>
+
+    <h3>合同加入汇率调整条款</h3>
+    <p>约定汇率波动超过某个幅度（比如 ±3%）可以重新协商价格。适合长期合同或大型项目。</p>
+
+    <div class="callout info">
+      <span class="callout-label">中兴的场景</span>
+      中兴海外项目通常用美元结算，但在拉美某些国家也可能涉及当地货币。这些市场本地货币贬值风险大，合同里的汇率条款就变得非常重要。有时候要求用美元结算，就是为了规避这个风险。
+    </div>
+  </div>
+
+  <!-- CUSTOMS -->
+  <div class="page" id="page-customs">
+    <span class="page-label">10 · 进阶篇</span>
+    <h1>报关与海关监管</h1>
+    <p class="lead">货物进出国境都要通过海关监管。搞不清楚 HS 编码、关税计算、清关流程，轻则耽误交货，重则被罚款扣货。</p>
+
+    <h2>出口报关基本流程</h2>
+    <p>大致步骤：<strong>备案注册 → 申报（电子报关） → 查验（抽查） → 放行 → 结关</strong></p>
+    <p>大多数情况下企业委托专业<strong>报关行</strong>操作，需要提供：合同、发票、装箱单、HS 编码、货物照片等。</p>
+
+    <h2>HS 编码：每件货物的"身份证"</h2>
+    <p>HS 编码（Harmonized System Code）是国际通用的商品分类编码。中国用 10 位编码（前 6 位国际通用，后 4 位是中国细分）。</p>
+    <p><strong>关税税率是按 HS 编码定的</strong>。同一件产品归到不同编码，税率可能相差好几倍。申报错了可能被认定虚报瞒报，后果很严重。</p>
+
+    <div class="callout warn">
+      <span class="callout-label">实务</span>
+      HS 编码归类有时候很模糊，同一件产品可能有几种归类方式。不确定的情况下，可以向海关申请<strong>预裁定（Advance Ruling）</strong>，提前确认归类。中兴产品线很多，提前确认 HS 编码是必要的。
+    </div>
+
+    <h2>进口关税计算</h2>
+    <div class="formula">
+      进口关税 = 完税价格 × 关税税率<br>
+      完税价格 = CIF 价格（货物成本 + 国际运费 + 保险费）
+    </div>
+    <p>除了关税，进口还可能涉及：</p>
+    <ul>
+      <li><strong>增值税（VAT）</strong>：中国 13% 或 9%，其他国家各不同</li>
+      <li><strong>消费税</strong>：特定商品才有</li>
+      <li><strong>反倾销税</strong>：如有贸易摩擦，某些产品可能被加征</li>
+    </ul>
+    <p>算进口成本一定要把这些全加进去，不然容易大幅低估总成本。</p>
+
+    <h2>出口退税</h2>
+    <p>出口商品在国内生产时已缴纳增值税，出口后可申请退还。退税率按 HS 编码不同而异，最高可退到 13%。这是出口商的重要现金流来源，报价时也要把退税率考虑进去。</p>
+
+    <h2>进口国的清关</h2>
+    <p>FOB/CIF 等条件下，买方负责目的国清关。清关通常需要：商业发票、装箱单、提单、原产地证书、进口许可证（如需）。</p>
+  </div>
+
+  <!-- DISPUTE -->
+  <div class="page" id="page-dispute">
+    <span class="page-label">11 · 进阶篇</span>
+    <h1>贸易纠纷与索赔</h1>
+    <p class="lead">外贸做久了，遇到纠纷是难免的。品质有问题、货延误了、对方不付款……这些情况应该怎么处理，这节来理一理。</p>
+
+    <h2>常见纠纷类型</h2>
+    <ul>
+      <li><strong>品质纠纷</strong>：货物品质与合同不符，最常见的索赔原因</li>
+      <li><strong>数量纠纷</strong>：实际到货数量与单据不符</li>
+      <li><strong>装运纠纷</strong>：迟装、错港、未按规定分批</li>
+      <li><strong>支付纠纷</strong>：买方拒付、拖延付款</li>
+      <li><strong>货损货差</strong>：运输过程中货物损坏或短少</li>
+      <li><strong>验收纠纷</strong>：大型设备项目中买方以验收标准为由拖延最终验收——这是中兴项目里比较典型的情况</li>
+    </ul>
+
+    <h2>索赔要注意什么</h2>
+
+    <h3>及时通知</h3>
+    <p>发现问题要<strong>立即书面通知</strong>对方。合同通常有异议期，超期就丧失索赔权。货到港口后要尽快检验，发现问题马上发函，不能拖。</p>
+
+    <h3>保留证据</h3>
+    <p>货损情况拍照记录，必要时申请第三方检验机构（SGS、BV、中国商检/CCIC）出具检验报告。这个报告是索赔的关键依据，没有它对方很容易推卸责任。</p>
+
+    <h3>优先协商</h3>
+    <p>大多数纠纷通过协商解决——降价补偿、补发货物、退款都是常用方式。维持长期合作关系比打赢官司更重要，打官司的成本和时间都极高。</p>
+
+    <h3>走法律途径</h3>
+    <p>协商不成，走仲裁或诉讼。国际商事纠纷大多选择仲裁。</p>
+
+    <h2>仲裁 vs 诉讼</h2>
+    <p>为什么国际商事纠纷大多选仲裁：</p>
+    <ul>
+      <li><strong>保密性</strong>：程序不公开，不影响声誉</li>
+      <li><strong>专业性</strong>：可以选行业专家作仲裁员，比法官更懂技术细节</li>
+      <li><strong>可执行性</strong>：仲裁裁决在 170 多个国家可以执行（《纽约公约》），跨国追偿比法院判决容易得多</li>
+      <li><strong>灵活性</strong>：程序、语言、仲裁地点都可以约定</li>
+    </ul>
+
+    <p>常用的国际仲裁机构：</p>
+    <ul>
+      <li><strong>CIETAC</strong>（中国国际经济贸易仲裁委员会）：中国企业首选</li>
+      <li><strong>ICC</strong>（国际商会仲裁院）：国际认可度最高</li>
+      <li><strong>LCIA</strong>（伦敦国际仲裁院）：英国法体系下的首选</li>
+      <li><strong>SIAC</strong>（新加坡国际仲裁中心）：亚太地区重要仲裁机构</li>
+    </ul>
+
+    <div class="callout note">
+      <span class="callout-label">合同里一定要写清楚</span>
+      仲裁条款要明确：① 仲裁机构（如 CIETAC）② 仲裁地点（如北京或香港）③ 仲裁语言 ④ 适用法律。这些在签合同时不起眼，出了事全靠这几行字。
+    </div>
+
+    <h2>诉讼的局限性</h2>
+    <p>国际诉讼很少用：程序公开影响声誉、跨国执行判决困难（不像仲裁有《纽约公约》保障）、时间极长、费用极高。一般只在没有仲裁条款的合同纠纷，或仲裁结果需要法院强制执行时才涉及。</p>
+  </div>
+
+</main>
+
+<script>
+  const titles = {
+    home:'总览', basics:'贸易术语 Incoterms', contract:'国际贸易合同',
+    price:'报价与磋商', docs:'贸易单证体系', lc:'信用证 L/C',
+    shipping:'国际货运与物流', insurance:'国际货运保险', payment:'国际结算方式',
+    forex:'汇率与外汇风险', customs:'报关与海关监管', dispute:'贸易纠纷与索赔'
+  };
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const t = document.getElementById('page-' + id);
+    if (t) t.classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => {
+      n.classList.remove('active');
+      if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+id+"'")) n.classList.add('active');
+    });
+    document.getElementById('headerCurrent').textContent = titles[id] || id;
+    if (window.innerWidth <= 860) document.getElementById('sidebar').classList.remove('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  document.addEventListener('click', e => {
+    const s = document.getElementById('sidebar');
+    const m = document.querySelector('.menu-toggle');
+    if (window.innerWidth <= 860 && s.classList.contains('open') && !s.contains(e.target) && !m.contains(e.target)) {
+      s.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
